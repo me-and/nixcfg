@@ -7,6 +7,7 @@
 {
   imports = [
     nixos-hardware.nixosModules.framework-16-7040-amd
+    personalCfg.nixosModules.desktop
     personalCfg.nixosModules.winapps
     personalCfg.nixosModules.nix-builder
     personalCfg.nixosModules.postfix-mythic
@@ -34,13 +35,9 @@
   networking.pd.vpn = true;
   networking.pd.gonzo = true;
 
-  services.xserver.enable = true;
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
   hardware.bluetooth.enable = true;
   services.hardware.bolt.enable = true;
   services.colord.enable = true;
-  services.displayManager.sddm.autoNumlock = true;
 
   programs.mosh.enable = true;
 
