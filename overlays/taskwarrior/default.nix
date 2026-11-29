@@ -56,24 +56,6 @@ in
       # (but not the parent recurrence template).
       ./permit-undue-recurring-tasks-tw3.diff
     ];
-
-    # https://github.com/GothenburgBitFactory/taskchampion/issues/785
-    cargoDeps = final.applyPatches {
-      src = prevAttrs.cargoDeps;
-      patchFlags = [
-        "-p1"
-        "-dsource-registry-0/taskchampion-3.1.0"
-      ];
-      patches = [
-        (final.pkgs.mypkgs.fetchGitHubPR {
-          owner = "GothenburgBitFactory";
-          repo = "taskchampion";
-          pr = 798;
-          version = 2;
-          hash = "sha256-4plnFe9PGxR6AyNj18+hIr3o/t3k6otZIcir8OVcYlE=";
-        })
-      ];
-    };
   });
 
   taskwarrior2 = wrap final.taskwarrior2-unwrapped;
