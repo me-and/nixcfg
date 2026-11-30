@@ -40,6 +40,8 @@
 
   programs.mosh.enable = true;
 
+  services.iio-niri.enable = config.programs.niri.enable;
+
   system.stateVersion = "25.11";
 
   nix.settings.max-jobs = 4;
