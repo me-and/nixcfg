@@ -14,10 +14,12 @@
     # Home Manager.
     fuzzel
 
-    # TODO Check what this is for.
+    # Screen locker.  Also needs `security.pam.services.swaylock` to be
+    # configured.
+    #
     # TODO Check if I want to configure this at all.
-    # TODO Check if there's a module for setting this up, either in NixOS or
-    # Home Manager.
+    # TODO Check if there's a module for setting this up in Home Manager (there
+    # isn't one for NixOS).
     swaylock
 
     # TODO Check what this is for.
@@ -45,6 +47,8 @@
     # Home Manager.
     waybar
   ];
+
+  security.pam.services.swaylock = { };
 
   # TODO This came from some documentation, but where?
   systemd.user.services.niri = {
