@@ -33,12 +33,6 @@
     # TODO Check if there's a module for setting this up, either in NixOS or
     # Home Manager.
     swayidle
-
-    # TODO Consider whether I'd prefer some other status bar.
-    # TODO Check if I want to configure this at all.
-    # TODO Check if there's a module for setting this up, either in NixOS or
-    # Home Manager.
-    waybar
   ];
 
   security.pam.services.swaylock = { };

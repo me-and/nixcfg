@@ -640,4 +640,10 @@
       }
     '';
   };
+
+  programs.waybar = {
+    enable = true;
+    systemd.enable = true;
+    systemd.targets = [ "niri.service" ];
+  };
 }
