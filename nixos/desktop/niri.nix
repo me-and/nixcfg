@@ -47,5 +47,14 @@
   ];
 
   # TODO This came from some documentation, but where?
-  systemd.user.services.niri.enableDefaultPath = false;
+  systemd.user.services.niri = {
+    enableDefaultPath = false;
+    # Without this, SHLVL gets inherited from the niri-session script, and all
+    # by Bash shells decide they're a level higher than they really are.
+    #
+    # TODO Set things up so the niri-session script doesn't import this into
+    # the user environment in the first place.  TBD how to do that.  Possibly I
+    # want to rewrite niri-session myself!?
+    serviceConfig.UnsetEnvironment = [ "SHLVL" ];
+  };
 }
