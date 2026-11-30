@@ -10,6 +10,7 @@
     personalCfg.homeModules.fonts
     personalCfg.homeModules.latex
     personalCfg.homeModules.mypy
+    personalCfg.homeModules.niri
     personalCfg.homeModules.plasma
   ];
 
@@ -79,6 +80,4 @@
     # TODO Swap this to using the plasmoid version.
     tray.enable = true;
   };
-
-  wayland.windowManager.niri.enable = true;
 }
