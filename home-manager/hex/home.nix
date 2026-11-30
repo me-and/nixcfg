@@ -79,4 +79,6 @@
     # TODO Swap this to using the plasmoid version.
     tray.enable = true;
   };
+
+  wayland.windowManager.niri.enable = true;
 }

@@ -34,13 +34,6 @@
     # Home Manager.
     swayidle
 
-    # TODO Check if I want to configure this at all.
-    # TODO Check if there's a module for setting this up, either in NixOS or
-    # Home Manager.
-    # TODO Work out how to make applications that need this (at least Steam)
-    # use it automatically.
-    xwayland-satellite
-
     # TODO Consider whether I'd prefer some other status bar.
     # TODO Check if I want to configure this at all.
     # TODO Check if there's a module for setting this up, either in NixOS or
