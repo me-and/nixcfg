@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   wayland.windowManager.niri = {
     enable = true;
@@ -646,4 +647,7 @@
     systemd.enable = true;
     systemd.targets = [ "niri.service" ];
   };
+
+  # Needed, at least by default, for the waybar icons.
+  home.packages = [ pkgs.font-awesome_4 ];
 }
