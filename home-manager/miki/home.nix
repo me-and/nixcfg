@@ -8,6 +8,7 @@
   imports = [
     personalCfg.homeModules.discord
     personalCfg.homeModules.fonts
+    personalCfg.homeModules.niri
     personalCfg.homeModules.plasma
   ];
 

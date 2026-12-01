@@ -10,6 +10,7 @@
     personalCfg.homeModules.fonts
     personalCfg.homeModules.latex
     personalCfg.homeModules.mypy
+    personalCfg.homeModules.niri
     personalCfg.homeModules.plasma
   ];
 
