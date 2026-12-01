@@ -6,10 +6,7 @@
   ...
 }:
 let
-  calendars = [
-    config.accounts.email.accounts.main.address
-    "Adam Dinwoodie's Facebook Events"
-  ];
+  calendars = [ config.accounts.email.accounts.main.address ];
 in
 {
   sops = {
@@ -29,11 +26,12 @@ in
     let
       reportScript = pkgs.mypkgs.writeCheckedShellScript {
         name = "report-calendar.sh";
+        runtimeInputs = with pkgs; [
+          coreutils
+          gcalcli
+          mypkgs.colourmail
+        ];
         text = ''
-          date () { ${lib.getExe' pkgs.coreutils "date"} "$@"; }
-          gcalcli () { ${lib.getExe pkgs.gcalcli} "$@"; }
-          colourmail () { ${lib.getExe pkgs.mypkgs.colourmail} "$@"; }
-
           calendar_name="$1"
           today="$(date -I)"
           next_month="$(date -I --date='1 month')"
