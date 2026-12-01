@@ -6,10 +6,7 @@
   ...
 }:
 let
-  calendars = [
-    config.accounts.email.accounts.main.address
-    "Adam Dinwoodie's Facebook Events"
-  ];
+  calendars = [ config.accounts.email.accounts.main.address ];
 in
 {
   sops = {
