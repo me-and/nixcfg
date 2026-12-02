@@ -124,34 +124,19 @@ jobs:
           fi
 
       - name: Run checks
-        run: |
-          mkdir -p results
-          nix build --out-link results/nix-run-available-checks .#nix-run-available-checks
-          nix run .#nix-run-available-checks -- --github --add-root results/result
-
-      - name: Deploy build results
-        if: always()
         env:
-          DEPLOY_TARGETS: ${{ vars.NIX_DEPLOY_TARGETS }}
+          DEPLOY_TARGET: ${{ vars.NIX_DEPLOY_TARGET }}
         run: |
-          if [[ ! -e results ]]; then
-            # Results directory wasn't even created, so quit now
-            exit 0
-          elif ! command -v nix >/dev/null; then
-            # Nix failed to install, so quit now
-            exit 0
+          system="$(nix eval --raw --impure --expr builtins.currentSystem)"
+          nixpkgs="$(nix flake metadata --json | jq -r '.locks.nodes.nixpkgs.locked.url')"
+
+          extra_args=()
+          if [[ "$DEPLOY_TARGET" ]]; then
+              extra_args+=(--copy-to "$DEPLOY_TARGET")
           fi
 
-          ls -Al results
-
-          mapfile -d '' -t build_results < <(find results -type l -printf '%l\0')
-          wait "$!" # Check return code from find
-
-          if (( ${#build_results[*]} == 0 )); then
-            # Nothing to upload
-            exit 0
-          fi
-
-          for t in $DEPLOY_TARGETS; do
-            nix copy --to "$t" "${build_results[@]}"
-          done
+          nix run "$nixpkgs"#nix-fast-build -- \
+              --flake .#checksForGitHub."$system" \
+              --skip-cached \
+              --eval-max-memory-size $((8*1024)) \
+              "${extra_args[@]}"
