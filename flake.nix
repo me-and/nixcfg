@@ -287,6 +287,8 @@
         };
         checks = flattenTree self.legacyChecks.${system};
 
+        checksForGitHub = filterAttrs (n: v: v.meta.buildOnGitHub or true) self.checks.${system};
+
         formatter = pkgs.nixfmt-tree;
       }
     );
