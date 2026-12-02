@@ -13,7 +13,7 @@ nix fmt -- --ci
 nix flake check --no-build --all-systems --keep-going
 
 # Build all checks for the current system (packages + NixOS + home-manager configs)
-nix run .#nix-run-available-checks
+nix run nixpkgs#nix-fast-build -- --skip-cached --eval-max-memory-size 8192
 
 # Build a specific NixOS system  (hosts: hex, jarvis, marvin, multivac)
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel
