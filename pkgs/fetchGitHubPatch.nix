@@ -18,7 +18,8 @@ let
 in
 fetchpatch' (
   {
-    url = "https://github.com/${owner}/${repo}/commit/${commit}.patch";
+    name = "${commit}.patch";
+    url = "https://github.com/${owner}/${repo}/commit/${commit}.patch?full_index=1";
   }
   // removeAttrs args [
     "owner"
