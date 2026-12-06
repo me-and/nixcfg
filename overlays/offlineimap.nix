@@ -4,7 +4,8 @@ let
     owner = "OfflineIMAP";
     repo = "offlineimap3";
     pr = 251;
-    hash = "sha256-zdqRk8A91YkhNgcmlGGN4F2KBbaRDtVMw7RcK5e237Q=";
+    version = 2;
+    hash = "sha256-0Px5AeyjXVutYKqhxblJqyh68ahGspPfBrIu42K9qak=";
   };
 in
 {

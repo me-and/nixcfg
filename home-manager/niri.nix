@@ -1,5 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, personalCfg, ... }:
 {
+  imports = [ personalCfg.homeModules.alacritty ];
+
   wayland.windowManager.niri = {
     enable = true;
 

@@ -48,6 +48,7 @@ in
         # partly because the patch doesn't apply.
         excludes = [ "ChangeLog" ];
         revert = true;
+        version = 2;
         hash = "sha256-8ZGxyJLh1KuWZtWtF4iuBgSUm7P0GsojlJKEmXhUP0k=";
       })
     ];

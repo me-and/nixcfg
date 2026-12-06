@@ -1,6 +1,7 @@
 {
   lib,
   options,
+  config,
   disko,
   personalCfg,
   ...
@@ -65,6 +66,7 @@
   # This system doesn't support KVM, but NixOS defaults to assuming it does.
   nix.settings.system-features = lib.mkForce (
     lib.remove "kvm" options.nix.settings.valueMeta.configuration.options.system-features.default
+    ++ lib.optional config.nix.autoAllocateUids "uid-range"
   );
 
   programs.mosh.enable = true;
