@@ -139,4 +139,5 @@ jobs:
               --flake .#checksForGitHub."$system" \
               --skip-cached \
               --eval-max-memory-size $((8*1024)) \
+              --eval-workers 1 \
               "${extra_args[@]}"
