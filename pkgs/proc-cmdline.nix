@@ -37,7 +37,9 @@ writeCheckedShellApplication {
 
     report_pid () {
         if mapfile -d "" -t </proc/"$1"/cmdline; then
-            printf '%q'"$sep" "''${MAPFILE[@]}"
+            for arg in "''${MAPFILE[@]}"; do
+                printf '%q%s' "$arg" "$sep"
+            done
         else
             rc="$?"
             if [[ ! -e /proc/"$1" ]]; then
