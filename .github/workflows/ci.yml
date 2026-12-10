@@ -128,14 +128,13 @@ jobs:
           DEPLOY_TARGET: ${{ vars.NIX_DEPLOY_TARGET }}
         run: |
           system="$(nix eval --raw --impure --expr builtins.currentSystem)"
-          nixpkgs="$(nix flake metadata --json | jq -r '.locks.nodes.nixpkgs.locked.url')"
 
           extra_args=()
           if [[ "$DEPLOY_TARGET" ]]; then
               extra_args+=(--copy-to "$DEPLOY_TARGET")
           fi
 
-          nix run "$nixpkgs"#nix-fast-build -- \
+          nix run --inputs-from . nixpkgs#nix-fast-build -- \
               --flake .#checksForGitHub."$system" \
               --skip-cached \
               --eval-max-memory-size $((8*1024)) \
