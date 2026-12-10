@@ -4,13 +4,16 @@ writeCheckedShellApplication {
   name = "proc-cmdline";
   text = ''
     pids=()
-    sep=$'\n'
+    sep='\n'
 
     declare -ir EX_USAGE=64
     declare -ir EX_NOINPUT=66
 
     while (( $# > 0 )); do
         case "$1" in
+            # Any `-s` argument will be subject to backslash-escapes being
+            # expanded, so to specify (say) a null byte as a separator, `-s
+            # '\0'` would work.
             -s)
                 sep="$2"
                 shift 2
@@ -38,7 +41,7 @@ writeCheckedShellApplication {
     report_pid () {
         if mapfile -d "" -t </proc/"$1"/cmdline; then
             for arg in "''${MAPFILE[@]}"; do
-                printf '%q%s' "$arg" "$sep"
+                printf '%q%b' "$arg" "$sep"
             done
         else
             rc="$?"
@@ -61,9 +64,9 @@ writeCheckedShellApplication {
         report_pid "''${pids[0]}"
     else
         for pid in "''${pids[@]}"; do
-            printf '%d%s' "$pid" "$sep"
+            printf '%d%b' "$pid" "$sep"
             report_pid "$pid"
-            printf '%s' "$sep"
+            printf '%b' "$sep"
         done
     fi
 
