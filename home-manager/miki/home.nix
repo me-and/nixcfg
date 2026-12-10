@@ -29,6 +29,7 @@
     signal-desktop
     telegram-desktop
     tidal-hifi
+    ungoogled-chromium
     zoom-us
   ];
 
