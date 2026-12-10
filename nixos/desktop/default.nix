@@ -14,5 +14,6 @@
     defaultSession = "plasma";
   };
 
+  programs.dconf.enable = true;
   environment.systemPackages = [ pkgs.wl-clipboard ];
 }
