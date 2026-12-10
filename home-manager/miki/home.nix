@@ -27,6 +27,7 @@
     poppler-utils
     rdfind
     signal-desktop
+    teams-for-linux
     telegram-desktop
     tidal-hifi
     ungoogled-chromium

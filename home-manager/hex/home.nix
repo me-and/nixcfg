@@ -41,6 +41,7 @@
       rdfind
       scribus
       signal-desktop
+      teams-for-linux
       telegram-desktop
       tidal-hifi
       ungoogled-chromium
