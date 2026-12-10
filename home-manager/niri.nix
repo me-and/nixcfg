@@ -652,4 +652,10 @@
 
   # Needed, at least by default, for the waybar icons.
   home.packages = [ pkgs.font-awesome_4 ];
+
+  # Bluetooth management applet.
+  services.blueman-applet = {
+    enable = true;
+    systemdTargets = [ "niri.service" ];
+  };
 }
