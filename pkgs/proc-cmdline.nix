@@ -38,11 +38,29 @@ writeCheckedShellApplication {
         esac
     done
 
+    # I don't like either of Bash's default quoting styles: I want to prefer
+    # unquoted strings, then quoted strings, then $-quoted strings, then
+    # \-escapes (which should never be necessary).  `''${var@Q}` and `printf
+    # '%#q'` will quote strings that could be unquoted, while `printf '%q'`
+    # will use \-escapes rather than quoting.
+    printquotesep () {
+        local arg escaped
+
+        for arg; do
+            printf -v escaped '%q' "$arg"
+            if [[ "$escaped" = "$arg" ]]; then
+                # No quoting necessary.
+                printf '%s%b' "$arg" "$sep"
+            else
+                # Quoting necessary.
+                printf '%s%b' "''${arg@Q}" "$sep"
+            fi
+        done
+    }
+
     report_pid () {
         if mapfile -d "" -t </proc/"$1"/cmdline; then
-            for arg in "''${MAPFILE[@]}"; do
-                printf '%q%b' "$arg" "$sep"
-            done
+            printquotesep "''${MAPFILE[@]}"
         else
             rc="$?"
             if [[ ! -e /proc/"$1" ]]; then
