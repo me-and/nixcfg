@@ -33,6 +33,9 @@
     xdg-utils # for xdg-open
   ];
 
+  # I want GUI programs that use dconf to work.
+  programs.dconf.enable = true;
+
   # I've seen problems with Nix store corruption on WSL, and these seem to
   # help.
   nix.settings = {
