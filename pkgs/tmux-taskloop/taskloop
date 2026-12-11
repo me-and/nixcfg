@@ -175,7 +175,7 @@ if [[ "$show_count" ]]; then
 fi
 
 immediate_update_files=("$task_config_file" "$task_filter_file" "$config_path")
-delay_update_files=("$data_path"/{completed,pending}.data "$data_path"/taskchampion.sqlite3)
+delay_update_files=("$data_path"/{completed,pending}.data "$data_path"/taskchampion.sqlite3{,-shm,-wal})
 
 printf '%s\n' "${filter[@]}" >"$task_filter_file"
 printf '%s\n' "${config[@]}" >"$task_config_file"
