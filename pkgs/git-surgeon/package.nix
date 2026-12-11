@@ -1,3 +1,4 @@
+# https://github.com/NixOS/nixpkgs/pull/528046
 {
   lib,
   rustPlatform,
