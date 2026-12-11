@@ -25,7 +25,6 @@
       calibre
       cardimpose
       cdrtools # For cdrecord, and in particular `cdrecord -v -minfo`
-      chromium
       gnome-calculator # Prefer this to the KDE options
       gnucash
       hunspell
@@ -42,8 +41,10 @@
       rdfind
       scribus
       signal-desktop
+      teams-for-linux
       telegram-desktop
       tidal-hifi
+      ungoogled-chromium
       vlc
       zoom-us
     ]
