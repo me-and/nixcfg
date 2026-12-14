@@ -212,11 +212,11 @@
         "personalCfg": []
       },
       "locked": {
-        "lastModified": 1796682609,
-        "narHash": "sha256-5RvCbd3cvLSes9nyYfvK9AukXBiWhDTZJ9ZwYc0I83U=",
+        "lastModified": 1797243400,
+        "narHash": "sha256-A5xgnyW5XoX+9oOw4svFefjTvBjDd2qdtcNv6NPydnM=",
         "owner": "me-and",
         "repo": "nixcfg-private",
-        "rev": "672caacac10fb6d5cde0e7d19b32ead2afa23f3e",
+        "rev": "e42a862318364b4a18dba48415465228ac95542e",
         "type": "github"
       },
       "original": {
