@@ -9,7 +9,12 @@ declare -ir EX_TEMPFAIL=75
 declare -ir EX_CONFIG=78
 
 open=
-max_age=$(( 60 * 60 ))
+max_age=$(( 60 * 60 )) # 1hr
+# Rebuild age based on some experimentation: somewhere around this mark, the
+# number of issues and PRs that have been updated, which necessarily includes
+# ones that have been closed, is greater than the number that are open, so it's
+# better to just rebuild the list of open issues and PRs from scratch.
+rebuild_age=$(( 60 * 60 * 24 * 28 )) # 4wks
 force=0
 count=1
 mode='all'
@@ -109,9 +114,7 @@ else
     flock -s "$lock_fd"
 fi
 
-if [[ ! -e "$cache_file" || ! -e "$prev_update_ts" ]] || (( force >= 2 )); then
-    printf 'gh-nixpkgs-rand: building cache...\n' >&2
-
+build_cache () {
     if flock -xn "$lock_fd"; then
         :
     else
@@ -142,71 +145,73 @@ if [[ ! -e "$cache_file" || ! -e "$prev_update_ts" ]] || (( force >= 2 )); then
 
     mv -- "$new_cache_file" "$cache_file"
     mv -- "$current_update_ts" "$prev_update_ts"
+}
+
+update_cache () {
+    if flock -xn "$lock_fd"; then
+        :
+    else
+        printf 'gh-nixpkgs-rand: waiting for cache write lock...\n' >&2
+        flock -x "$lock_fd"
+    fi
+
+    # Ensure it's still the case that updates haven't happened now we have the
+    # lock, otherwise we might have decided an update was necessary, but the
+    # updates happened between making that decision and getting the write lock.
+    # TODO Handle this more gracefully.
+    if (( force >= 1 )) || (( (EPOCHSECONDS - prev_update_epoch) > max_age )); then
+        :
+    else
+        printf 'gh-nixpkgs-rand: hit a lock window condition :(\n' >&2
+        exit "$EX_TEMPFAIL"
+    fi
+
+    touch -- "$current_update_ts"
+
+    # Work out the time one second earlier than the previous update, to avoid
+    # off-by-one errors meaning we miss updates.
+    since_epoch=$(( prev_update_epoch - 1))
+    TZ=UTC printf -v since '%(%Y-%m-%dT%H:%M:%S)TZ' "$since_epoch"
+
+    gh api repos/NixOS/nixpkgs/issues \
+        --method GET \
+        --paginate \
+        -f per_page=100 \
+        -f state=all \
+        -f since="$since" \
+        --jq '.[] | {number, title, state, created_at, updated_at, labels, draft, pull_request, html_url} | .labels |= map(.name) | .pull_request |= . != null' \
+        >"$update_file"
+
+    jq \
+        --compact-output \
+        --slurpfile updates "$update_file" \
+        --slurp \
+        --from-file ./updates.jq \
+        -- "$cache_file" \
+        >"$new_cache_file"
+
+    mv -- "$new_cache_file" "$cache_file"
+    mv -- "$current_update_ts" "$prev_update_ts"
+    rm -- "$update_file"
+}
+
+if [[ ! -e "$cache_file" || ! -e "$prev_update_ts" ]] || (( force >= 2 )); then
+    printf 'gh-nixpkgs-rand: building cache...\n' >&2
+    build_cache
 else
     prev_update_epoch="$(date -r "$prev_update_ts" +%s)"
 
     if (( force >= 1 )) || (( (EPOCHSECONDS - prev_update_epoch) > max_age )); then
-        printf 'gh-nixpkgs-rand: updating cache...\n' >&2
-
-        if flock -xn "$lock_fd"; then
-            :
+        if (( (EPOCHSECONDS - prev_update_epoch) > rebuild_age )); then
+            # Cache is old enough that it's probably quicker to just rebuild it
+            # from scratch than to download and process all the updates.
+            printf 'gh-nixpkgs-rand: rebuilding cache...\n' >&2
+            force=2
+            build_cache
         else
-            printf 'gh-nixpkgs-rand: waiting for cache write lock...\n' >&2
-            flock -x "$lock_fd"
+            printf 'gh-nixpkgs-rand: updating cache...\n' >&2
+            update_cache
         fi
-
-        # Ensure it's still the case that updates haven't happened now we have
-        # the lock, otherwise we might have decided an update was necessary,
-        # but the updates happened between making that decision and getting the
-        # write lock.
-        # TODO Handle this more gracefully.
-        if (( force >= 1 )) || (( (EPOCHSECONDS - prev_update_epoch) > max_age )); then
-            :
-        else
-            printf 'gh-nixpkgs-rand: hit a lock window condition :(\n' >&2
-            exit "$EX_TEMPFAIL"
-        fi
-
-        touch -- "$current_update_ts"
-
-        # Work out the time one second earlier than the previous update, to
-        # avoid off-by-one errors meaning we miss updates.
-        since_epoch=$(( prev_update_epoch - 1))
-        TZ=UTC printf -v since '%(%Y-%m-%dT%H:%M:%S)TZ' "$since_epoch"
-
-        gh api repos/NixOS/nixpkgs/issues \
-            --method GET \
-            --paginate \
-            -f per_page=100 \
-            -f state=all \
-            -f since="$since" \
-            --jq '.[] | {number, title, state, created_at, updated_at, labels, draft, pull_request, html_url} | .labels |= map(.name) | .pull_request |= . != null' \
-            >"$update_file"
-
-        jq \
-            --compact-output \
-            --slurpfile updates "$update_file" \
-            --slurp \
-            --from-file ./updates.jq \
-            -- "$cache_file" \
-            >"$new_cache_file"
-
-        # At some point, I'd expect the number of updates -- which necessarily
-        # include closed issues -- to be larger than the total cache.  Check
-        # for that circumstance and report on it, as I want to know roughly
-        # when that threshold gets hit so I can redesign things to do a full
-        # fetch when that's likely.
-        num_updates="$(wc -l <"$update_file")"
-        num_cached="$(wc -l <"$new_cache_file")"
-        if (( num_cached < num_updates )); then
-            printf 'gh-nixpkgs-rand: would have been quicker to run a full update\n' >&2
-            printf 'leaving in-progress files in place for investigation\n' >&2
-            exit 2
-        fi
-
-        mv -- "$new_cache_file" "$cache_file"
-        mv -- "$current_update_ts" "$prev_update_ts"
-        rm -- "$update_file"
     fi
 fi
 
