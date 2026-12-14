@@ -93,14 +93,16 @@ in
       # single build without enabling it generally.
       sharedConfig = {
         # https://docs.nixbuild.net/getting-started/
-        programs.ssh.extraConfig = ''
-          Host eu.nixbuild.net
-              PubkeyAcceptedKeyTypes ssh-ed25519
-              ServerAliveInterval 60
-        '';
-        programs.ssh.knownHosts = {
-          nixbuild = {
-            hostNames = [ "eu.nixbuild.net" ];
+        programs.ssh = {
+          hosts."eu.nixbuild.net" = {
+            # TODO The order parameter here is IMVHO bad, and should be
+            # replaced with something that has a default ordering and can make
+            # use of lib.mkBefore / lib.mkAfter / lib.mkOrder.
+            order = 90; # Randomly chosen between 1 and 1000.
+            PubkeyAcceptedKeyTypes = "ssh-ed25519";
+            ServerAliveInterval = 60;
+          };
+          knownHosts."eu.nixbuild.net" = {
             publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIQCZc54poJ8vqawd8TraNryQeJnvH1eLpIDgbiqymM";
           };
         };
