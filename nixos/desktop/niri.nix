@@ -40,6 +40,9 @@
   # Bluetooth management.
   services.blueman.enable = true;
 
+  # Wi-Fi management.
+  programs.nm-applet.enable = true;
+
   # Without this, SHLVL gets inherited from the niri-session script, and all by
   # Bash shells decide they're a level higher than they really are.
   #
