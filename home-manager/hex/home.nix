@@ -53,13 +53,6 @@
       unison-nox
     ]);
 
-  nixpkgs.config.allowUnfreePackages = [
-    "azuredatastudio"
-    "castlabs-electron" # For tidal-hifi
-    "makemkv"
-    "zoom"
-  ];
-
   programs.element-desktop.enable = true;
   programs.firefox.enable = true;
   programs.keepassxc.enable = true;

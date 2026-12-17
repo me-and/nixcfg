@@ -34,12 +34,6 @@
     zoom-us
   ];
 
-  nixpkgs.config.allowUnfreePackages = [
-    "azuredatastudio"
-    "castlabs-electron" # For tidal-hifi
-    "zoom"
-  ];
-
   programs.element-desktop.enable = true;
   programs.firefox.enable = true;
   programs.keepassxc.enable = true;

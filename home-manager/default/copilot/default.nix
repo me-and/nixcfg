@@ -18,6 +18,4 @@
   };
 
   home.packages = [ pkgs.mypkgs.git-surgeon ];
-
-  nixpkgs.config.allowUnfreePackages = [ "github-copilot-cli" ];
 }
