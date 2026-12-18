@@ -147,7 +147,12 @@ in
                             config.localPath
                             config.remotePath
                           ];
-                      Service.ExecStartPre = "${systemctl} --user reset-failed rclone-check@${config.instanceName}";
+                      Service.ExecStartPre = mylib.escapeSystemdExecArgs [
+                        systemctl
+                        "--user"
+                        "reset-failed"
+                        "rclone-check@${config.instanceName}.service"
+                      ];
                       Service.Nice = 19;
                       Service.IOSchedulingClass = "idle";
                       Service.RestartForceExitStatus = [
@@ -169,7 +174,12 @@ in
                             config.remotePath
                             config.localPath
                           ];
-                      Service.ExecStartPre = "${systemctl} --user reset-failed rclone-check@${config.instanceName}";
+                      Service.ExecStartPre = mylib.escapeSystemdExecArgs [
+                        systemctl
+                        "--user"
+                        "reset-failed"
+                        "rclone-check@${config.instanceName}.service"
+                      ];
                       Service.Nice = 19;
                       Service.IOSchedulingClass = "idle";
                       Service.RestartForceExitStatus = [
@@ -203,7 +213,12 @@ in
                             config.localPath
                             config.remotePath
                           ];
-                      Service.ExecStartPre = "${systemctl} --user reset-failed rclone-check@${config.instanceName}";
+                      Service.ExecStartPre = mylib.escapeSystemdExecArgs [
+                        systemctl
+                        "--user"
+                        "reset-failed"
+                        "rclone-check@${config.instanceName}.service"
+                      ];
                       Service.Nice = 19;
                       Service.IOSchedulingClass = "idle";
                       Service.RestartForceExitStatus = [
