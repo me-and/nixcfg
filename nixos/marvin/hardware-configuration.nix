@@ -68,6 +68,15 @@
     ];
   };
 
+  fileSystems."/home/adam/Things to process" = {
+    device = "/dev/disk/by-uuid/b9ba6f41-5cd9-47ca-ac71-f85eb7f9b9d8";
+    fsType = "btrfs";
+    options = [
+      "subvol=/"
+      "noexec"
+    ];
+  };
+
   swapDevices = [
     { device = "/dev/disk/by-uuid/0fa2bff0-6803-4f5d-8b1f-b1f2de5e8e42"; }
   ];
