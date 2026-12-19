@@ -11,5 +11,8 @@
   systemd.services.jellyfin = {
     after = [ "usr-local-share-av.mount" ];
     bindsTo = [ "usr-local-share-av.mount" ];
+
+    # Make sure Jellyfin can manage the media directories.
+    serviceConfig.ReadWritePaths = "/usr/local/share/av";
   };
 }
