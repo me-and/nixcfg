@@ -370,6 +370,7 @@ in
       {
         localPath = config.home.homeDirectory + "/Things to process";
         remotePath = "onedrive:Things to process";
+        extraServiceConfig.Unit.AssertPathIsMountPoint = config.home.homeDirectory + "/Things to process";
       }
     ];
   };
