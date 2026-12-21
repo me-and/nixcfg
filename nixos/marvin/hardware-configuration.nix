@@ -60,10 +60,10 @@
   };
 
   fileSystems."/home/adam/Held for other people" = {
-    device = "/dev/disk/by-uuid/465e95d0-4f82-4fb0-961f-3e9fe4f1ca2d";
+    device = "/dev/disk/by-uuid/b9ba6f41-5cd9-47ca-ac71-f85eb7f9b9d8";
     fsType = "btrfs";
     options = [
-      "subvol=@"
+      "subvol=@HFUP"
       "noexec"
     ];
   };
@@ -72,7 +72,7 @@
     device = "/dev/disk/by-uuid/b9ba6f41-5cd9-47ca-ac71-f85eb7f9b9d8";
     fsType = "btrfs";
     options = [
-      "subvol=/"
+      "subvol=@TTP"
       "noexec"
     ];
   };
