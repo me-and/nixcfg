@@ -12,10 +12,10 @@
     # there's now a well-defined location within each package where the skills
     # should live.
     skills.gh-stack = "${pkgs.gh-stack}/share/skills/gh-stack/gh-stack";
-    skills.git-surgeon = "${pkgs.mypkgs.git-surgeon}/share/skills/git-surgeon/git-surgeon";
+    skills.git-surgeon = "${pkgs.git-surgeon}/share/skills/git-surgeon/git-surgeon";
 
     context = ./copilot-instructions.md;
   };
 
-  home.packages = [ pkgs.mypkgs.git-surgeon ];
+  home.packages = [ pkgs.git-surgeon ];
 }
