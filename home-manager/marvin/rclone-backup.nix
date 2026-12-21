@@ -320,18 +320,22 @@ in
       {
         localPath = "/usr/local/share/av/films";
         remotePath = "onedrive3:Films";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/av/fitness";
         remotePath = "onedrive:Fitness videos";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/av/music videos";
         remotePath = "onedrive:Music Videos";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/av/tv";
         remotePath = "onedrive4:TV";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/archives";
