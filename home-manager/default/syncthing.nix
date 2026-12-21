@@ -31,6 +31,7 @@ in
         "(?d)Thumbs.db" # Windows
         "(?d).thumbnails" # Something on Android?
         "(?d).directory" # Something on Linux?
+        ".thumbcache*" # Unsure where these are being generated...
 
         # Links that Windows keeps creating and are system-specific.
         "*.lnk"
