@@ -643,6 +643,7 @@ in
 
     home.packages = with pkgs.mypkgs; [
       task-project-report
+      taskpage
       taskwarrior-annotations
       taskwarrior-ghmeta-merge
       taskwarrior-ghmeta-web
