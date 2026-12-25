@@ -60,10 +60,7 @@
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
 
-  # For the system Git installation, gitMinimal is fine; I'll have the full
-  # installation, probably on the tip, in Home Manager.
   programs.git.enable = true;
-  programs.git.package = pkgs.gitMinimal.out;
 
   home-manager.useGlobalPkgs = true;
 
