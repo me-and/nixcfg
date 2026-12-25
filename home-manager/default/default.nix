@@ -37,6 +37,7 @@
         psmisc
         pv
         ripgrep
+        rom
         shellcheck
         tmux
         tmux-xpanes

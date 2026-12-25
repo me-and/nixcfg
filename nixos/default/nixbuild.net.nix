@@ -60,14 +60,14 @@ in
       [ "nix" "nixBuildDotNet" "builds" ]
       (
         config:
-        if config.nix.nixBuildDotNet.enableBuildSystems == [ ] then
+        if cfg.enableBuildSystems == [ ] then
           {
             enable = false;
           }
         else
           {
             enable = true;
-            systems = config.nix.nixBuildDotNet.enableBuildSystems;
+            systems = cfg.enableBuildSystems;
           }
       )
     )

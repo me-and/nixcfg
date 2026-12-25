@@ -23,10 +23,9 @@ in
 {
   taskwarrior2-unwrapped = prev.taskwarrior2.overrideAttrs (prevAttrs: {
     patches = prevAttrs.patches or [ ] ++ [
-      # https://github.com/GothenburgBitFactory/taskwarrior/issues/3894 Report
-      # but don't prompt about repairing dependencies, because the repair will
-      # never work.
-      ./no-dep-repair.diff
+      # https://github.com/GothenburgBitFactory/taskwarrior/pull/4245
+      # This is a back-applied version of the patch in that PR.
+      ./dep-repair.diff
 
       # Personal preference: include parent tasks when using `task count`.
       ./count-parents.diff
@@ -39,10 +38,14 @@ in
 
   taskwarrior3-unwrapped = prev.taskwarrior3.overrideAttrs (prevAttrs: {
     patches = prevAttrs.patches or [ ] ++ [
-      # https://github.com/GothenburgBitFactory/taskwarrior/issues/3894 Report
-      # but don't prompt about repairing dependencies, because the repair will
-      # never work.
-      ./no-dep-repair-tw3.diff
+      # https://github.com/GothenburgBitFactory/taskwarrior/pull/4245
+      (final.mypkgs.fetchGitHubPatch {
+        owner = "GothenburgBitFactory";
+        repo = "taskwarrior";
+        commit = "3cee304557e7242771cc0bb282f174703c58ff03";
+        version = 2;
+        hash = "sha256-3NxU36pILY60pWOaUp7qF+3chug4QUz2ZSS8t5q3y/E=";
+      })
 
       # https://github.com/GothenburgBitFactory/taskwarrior/issues/4216
       # Add config options for creating recurring tasks and expiring tasks

@@ -1,0 +1,11 @@
+--- a/src/dependency.cpp	1970-01-01 01:00:01.000000000 +0100
++++ b/src/dependency.cpp	2026-12-23 10:36:04.284504666 +0000
+@@ -153,7 +153,7 @@
+         // everything in blocking, instead of task.id.
+         for (auto& left : blocked)
+         {
+-          left.removeDependency (task.id);
++          left.removeDependency (task.get_ref("uuid"));
+ 
+           for (const auto& right : blocking)
+             left.addDependency (right.id);

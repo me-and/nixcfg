@@ -147,7 +147,12 @@ in
                             config.localPath
                             config.remotePath
                           ];
-                      Service.ExecStartPre = "${systemctl} --user reset-failed rclone-check@${config.instanceName}";
+                      Service.ExecStartPre = mylib.escapeSystemdExecArgs [
+                        systemctl
+                        "--user"
+                        "reset-failed"
+                        "rclone-check@${config.instanceName}.service"
+                      ];
                       Service.Nice = 19;
                       Service.IOSchedulingClass = "idle";
                       Service.RestartForceExitStatus = [
@@ -169,7 +174,12 @@ in
                             config.remotePath
                             config.localPath
                           ];
-                      Service.ExecStartPre = "${systemctl} --user reset-failed rclone-check@${config.instanceName}";
+                      Service.ExecStartPre = mylib.escapeSystemdExecArgs [
+                        systemctl
+                        "--user"
+                        "reset-failed"
+                        "rclone-check@${config.instanceName}.service"
+                      ];
                       Service.Nice = 19;
                       Service.IOSchedulingClass = "idle";
                       Service.RestartForceExitStatus = [
@@ -203,7 +213,12 @@ in
                             config.localPath
                             config.remotePath
                           ];
-                      Service.ExecStartPre = "${systemctl} --user reset-failed rclone-check@${config.instanceName}";
+                      Service.ExecStartPre = mylib.escapeSystemdExecArgs [
+                        systemctl
+                        "--user"
+                        "reset-failed"
+                        "rclone-check@${config.instanceName}.service"
+                      ];
                       Service.Nice = 19;
                       Service.IOSchedulingClass = "idle";
                       Service.RestartForceExitStatus = [
@@ -305,18 +320,22 @@ in
       {
         localPath = "/usr/local/share/av/films";
         remotePath = "onedrive3:Films";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/av/fitness";
         remotePath = "onedrive:Fitness videos";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/av/music videos";
         remotePath = "onedrive:Music Videos";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/av/tv";
         remotePath = "onedrive4:TV";
+        excludes = [ "*.trickplay/" ];
       }
       {
         localPath = "/usr/local/share/archives";
@@ -347,14 +366,15 @@ in
         remotePath = "onedrive:Calibre Library";
       }
       {
-        localPath = config.home.homeDirectory + "/Playnite backups";
-        remotePath = "onedrive:Playnite backups";
-      }
-      {
         localPath = config.home.homeDirectory + "/Held for other people";
         remotePath = "onedrive:Held for other people";
         extraServiceConfig.Unit.AssertPathIsMountPoint =
           config.home.homeDirectory + "/Held for other people";
+      }
+      {
+        localPath = config.home.homeDirectory + "/Things to process";
+        remotePath = "onedrive:Things to process";
+        extraServiceConfig.Unit.AssertPathIsMountPoint = config.home.homeDirectory + "/Things to process";
       }
     ];
   };
