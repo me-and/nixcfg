@@ -13,8 +13,20 @@
     systemd.targets = [ "niri.service" ];
   };
 
-  # Needed, at least by default, for the waybar icons.
-  home.packages = [ pkgs.font-awesome_4 ];
+  programs.fuzzel.enable = true;
+  services.playerctld.enable = true;
+  services.pipewire = {
+    enable = true;
+    wireplumber.enable = true;
+  };
+
+  home.packages = with pkgs; [
+    # Needed, at least by default, for the waybar icons.
+    font-awesome_4
+
+    # Needed for brightness controls to work.
+    brightnessctl
+  ];
 
   # Bluetooth management applet.
   services.blueman-applet = {
