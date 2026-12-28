@@ -41,6 +41,9 @@
     ];
   };
 
+  boot.initrd.luks.devices.cryptroot.device =
+    "/dev/disk/by-uuid/025da7bc-37d7-4235-b203-675c6fdea70e";
+
   swapDevices = [
     { device = "/dev/disk/by-uuid/de99497f-702d-4c01-8ed5-df9dee9090ff"; }
   ];
