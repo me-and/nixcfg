@@ -7,6 +7,21 @@
 {
   imports = [ personalCfg.homeModules.alacritty ];
 
+  programs.waybar = {
+    enable = true;
+    systemd.enable = true;
+    systemd.targets = [ "niri.service" ];
+  };
+
+  # Needed, at least by default, for the waybar icons.
+  home.packages = [ pkgs.font-awesome_4 ];
+
+  # Bluetooth management applet.
+  services.blueman-applet = {
+    enable = true;
+    systemdTargets = [ "niri.service" ];
+  };
+
   wayland.windowManager.niri = {
     enable = true;
 
@@ -288,20 +303,5 @@
           };
         };
     };
-  };
-
-  programs.waybar = {
-    enable = true;
-    systemd.enable = true;
-    systemd.targets = [ "niri.service" ];
-  };
-
-  # Needed, at least by default, for the waybar icons.
-  home.packages = [ pkgs.font-awesome_4 ];
-
-  # Bluetooth management applet.
-  services.blueman-applet = {
-    enable = true;
-    systemdTargets = [ "niri.service" ];
   };
 }
