@@ -154,26 +154,6 @@ task_quick_quiet () {
 	task rc.color=0 rc.detection=0 rc.gc=0 rc.hooks=0 rc.recurrence=0 rc.verbose=0 "$@"
 }
 
-if [[ "$show_count" ]]; then
-	declare -A urgency_coefficients
-	for urgency in T H M; do
-		urgency_coefficients["$urgency"]="$(task_quick_quiet rc.context= _get rc.urgency.uda.priority."$urgency".coefficient)"
-	done
-
-	filter_names=(all in wf act T H M - L)
-	declare -A filters=(
-		[all]='-COMPLETED -DELETED'
-		[in]='-COMPLETED -DELETED +inbox'
-		[wf]='+READY +waitingfor -inbox'
-		[act]='+READY -waitingfor -inbox'
-		[T]="+READY -waitingfor -inbox urgency>=${urgency_coefficients[T]}"
-		[H]="+READY -waitingfor -inbox urgency<${urgency_coefficients[T]} urgency>=${urgency_coefficients[H]}"
-		[M]="+READY -waitingfor -inbox urgency<${urgency_coefficients[H]} urgency>=${urgency_coefficients[M]}"
-		[-]="+READY -waitingfor -inbox urgency<${urgency_coefficients[M]} urgency>=0"
-		[L]="+READY -waitingfor -inbox urgency<0"
-	)
-fi
-
 immediate_update_files=("$task_config_file" "$task_filter_file" "$config_path")
 delay_update_files=("$data_path"/{completed,pending}.data "$data_path"/taskchampion.sqlite3{,-wal})
 
@@ -217,33 +197,19 @@ while :; do
 		read_pid="$!"
 	fi
 
-	if [[ "$show_count" ]]; then
-		first=Yes
-		for filter in "${filter_names[@]}"; do
-			for pid in "$toil_pid" "$read_pid"; do
-				if ! kill -0 "$pid" 2>/dev/null; then
-					# Something has updated, so break out
-					# of the loop to redraw the entire
-					# session.
-					break 2
-				fi
-			done
-
-			n="$(task_quick_quiet ${filters["$filter"]} rc.context= count)"
-
-			if [[ "$first" ]]; then
-				first=
-			else
-				printf '| '
-			fi
-			printf '%s %s ' "$filter" "$n"
-		done
-	fi
-
 	wait_pids=("$read_pid" "$toil_pid" "$sleep_pid")
 	n="$((n+1))"
 
-	# Wait for one of the three background processes to exit.
+	if [[ "$show_count" ]]; then
+		{
+			task_quick_quiet rc.context= -COMPLETED -DELETED export | tr -d '\n'
+			echo
+			task_quick_quiet rc.context= +READY _unique uuid
+		} | jq --raw-input --slurp --raw-output --join-output --from-file ./score.jq &
+		count_pid="$!"
+	fi
+
+	# Wait for one of the background processes to exit.
 	if wait -np waited_pid "${wait_pids[@]}"; then
 		# One of the processes returned success.
 		case "$waited_pid" in
@@ -281,6 +247,18 @@ while :; do
 		# Non-zero return code or unexpected signal, so exit with that
 		# return code.
 		exit "$waitrc"
+	fi
+
+	if [[ "$show_count" ]]; then
+		# Allowed to return non-zero because it's fairly likely the
+		# count process will have exited already.
+		if kill "$count_pid" 2>/dev/null; then
+			:
+		else
+			# Printed successfully, so need a space before the
+			# "updating" message.
+			printf ' '
+		fi
 	fi
 
 	# Wait for files that might get multiple updates in rapid succession to
