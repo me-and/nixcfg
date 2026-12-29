@@ -156,7 +156,7 @@
       # https://niri-wm.github.io/niri/Configuration:-Layout
       layout = {
         # Set gaps around windows in logical pixels.
-        gaps = 16;
+        gaps = 6;
 
         # When to center a column when changing focus, options are:
         # - "never", default behavior, focusing an off-screen column will keep
