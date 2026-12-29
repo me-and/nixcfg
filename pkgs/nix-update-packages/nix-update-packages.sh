@@ -117,18 +117,28 @@ while (( $# > 0 )); do
 	esac
 done
 
+cleanup_commands=()
+cleanup () {
+	local c
+	for c in "${cleanup_commands[@]}"; do
+		eval "$c"
+	done
+}
+trap cleanup EXIT
+
 updateable_packages_f="$(mktemp --tmpdir "nix-update-packages.$$.XXXXX")"
 if [[ "$debug" ]]; then
 	echo "will not delete package list file $updateable_packages_f" >&2
 else
-	trap 'rm -f "$updateable_packages_f"' EXIT
+	cleanup_commands+=('rm -- "$updateable_packages_f"')
 fi
 
 if [[ -z "$use_local" ]]; then
-	start_dir="$PWD"
 	workdir="$(mktemp --directory --tmpdir "nix-update-packages.$$.XXXXX")"
 	git worktree add --detach "$workdir"
-	trap 'cd -- "$start_dir" && git worktree remove --force "$workdir"' EXIT
+	# shellcheck disable=SC2034 # Used in runtime-eval'd string below
+	start_dir="$PWD"
+	cleanup_commands+=('git -C "$start_dir" worktree remove --force "$workdir"')
 	cd -- "$workdir"
 fi
 
