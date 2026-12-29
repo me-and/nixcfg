@@ -54,8 +54,11 @@
   # xterm by default just because it's a default.
   services.xserver.excludePackages = [ pkgs.xterm ];
 
-  # Normally want SSHD.
-  services.openssh.enable = lib.mkDefault true;
+  # Normally want SSHD.  Never allow root to login over SSH.
+  services.openssh = {
+    enable = lib.mkDefault true;
+    settings.PermitRootLogin = "no";
+  };
 
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
