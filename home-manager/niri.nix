@@ -489,13 +489,13 @@
         # verbatim to `sh -c`.
         # For example, this is a standard bind to toggle the screen reader
         # (orca).
-        "Super+Alt+S" = {
-          _props = {
-            allow-when-locked = true;
-            hotkey-overlay-title = null;
-          };
-          spawn-sh = "pkill orca || exec orca";
-        };
+        # "Super+Alt+S" = {
+        #   _props = {
+        #     allow-when-locked = true;
+        #     hotkey-overlay-title = null;
+        #   };
+        #   spawn-sh = "pkill orca || exec orca";
+        # };
 
         # Example volume keys mappings for PipeWire & WirePlumber.
         # The allow-when-locked=true property makes them work even when the
