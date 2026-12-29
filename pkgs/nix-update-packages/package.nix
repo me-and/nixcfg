@@ -33,7 +33,7 @@ let
     "declare -r system=${lib.escapeShellArg stdenv.hostPlatform.system}"
   ];
 in
-runCommand "nix-update-packages" { } ''
+runCommand "nix-update-packages" { meta.mainProgram = "nix-update-packages"; } ''
   mkdir -p -- "$out"/bin
   mkdir -p -- "$out"/lib
 
