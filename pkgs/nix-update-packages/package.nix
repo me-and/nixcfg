@@ -3,11 +3,21 @@
   inputs,
   runCommand,
   nix-update,
+  gnugrep,
+  nix,
+  gitMinimal,
+  jq,
   stdenv,
   shellcheck-minimal,
 }:
 let
-  runtimeInputs = [ nix-update ];
+  runtimeInputs = [
+    nix-update
+    gnugrep
+    nix
+    gitMinimal
+    jq
+  ];
 
   scriptReplaceArgs = [
     "--replace-fail"
