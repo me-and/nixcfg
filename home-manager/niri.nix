@@ -256,80 +256,80 @@
         };
 
         # You can also add a border. It's similar to the focus ring, but always
-        # visible.
-        border = {
-          # The settings are the same as for the focus ring.
-          # If you enable the border, you probably want to disable the focus
-          # ring.
-          off = { };
-
-          width = 4;
-          active-color = "#ffc87f";
-          inactive-color = "#505050";
-
-          # Color of the border around windows that request your attention.
-          urgent-color = "#9b0000";
-
-          # Gradients can use a few different interpolation color spaces.
-          # For example, this is a pastel rainbow gradient via in="oklch longer
-          # hue".
-          #
-          # active-gradient._props = {
-          #   from = "#e5989b";
-          #   to = "#ffb4a2";
-          #   angle = 45;
-          #   relative-to = "workspace-view";
-          #   in = "oklch longer hue";
-          # };
-
-          # inactive-gradient._props = {
-          #   from = "#505050";
-          #   to = "#808080";
-          #   angle = 45;
-          #   relative-to = "workspace-view";
-          # };
-        };
+        # # visible.
+        # border = {
+        #   # The settings are the same as for the focus ring.
+        #   # If you enable the border, you probably want to disable the focus
+        #   # ring.
+        #   off = { };
+        #
+        #   width = 4;
+        #   active-color = "#ffc87f";
+        #   inactive-color = "#505050";
+        #
+        #   # Color of the border around windows that request your attention.
+        #   urgent-color = "#9b0000";
+        #
+        #   # Gradients can use a few different interpolation color spaces.
+        #   # For example, this is a pastel rainbow gradient via in="oklch longer
+        #   # hue".
+        #   #
+        #   # active-gradient._props = {
+        #   #   from = "#e5989b";
+        #   #   to = "#ffb4a2";
+        #   #   angle = 45;
+        #   #   relative-to = "workspace-view";
+        #   #   in = "oklch longer hue";
+        #   # };
+        #
+        #   # inactive-gradient._props = {
+        #   #   from = "#505050";
+        #   #   to = "#808080";
+        #   #   angle = 45;
+        #   #   relative-to = "workspace-view";
+        #   # };
+        # };
 
         # You can enable drop shadows for windows.
-        shadow = {
-          # Uncomment the next line to enable shadows.
-          # on = { };
-
-          # By default, the shadow draws only around its window, and not behind
-          # it.
-          # Uncomment this setting to make the shadow draw behind its window.
-          #
-          # Note that niri has no way of knowing about the CSD window corner
-          # radius. It has to assume that windows have square corners, leading
-          # to shadow artifacts inside the CSD rounded corners. This setting
-          # fixes those artifacts.
-          #
-          # However, instead you may want to set prefer-no-csd and/or
-          # geometry-corner-radius. Then, niri will know the corner radius and
-          # draw the shadow correctly, without having to draw it behind the
-          # window. These will also remove client-side shadows if the window
-          # draws any.
-          #
-          # draw-behind-window = true;
-
-          # You can change how shadows look. The values below are in logical
-          # pixels and match the CSS box-shadow properties.
-
-          # Softness controls the shadow blur radius.
-          softness = 30;
-
-          # Spread expands the shadow.
-          spread = 5;
-
-          # Offset moves the shadow relative to the window.
-          offset._props = {
-            x = 0;
-            y = 5;
-          };
-
-          # You can also change the shadow color and opacity.
-          color = "#0007";
-        };
+        # shadow = {
+        #   # Uncomment the next line to enable shadows.
+        #   # on = { };
+        #
+        #   # By default, the shadow draws only around its window, and not behind
+        #   # it.
+        #   # Uncomment this setting to make the shadow draw behind its window.
+        #   #
+        #   # Note that niri has no way of knowing about the CSD window corner
+        #   # radius. It has to assume that windows have square corners, leading
+        #   # to shadow artifacts inside the CSD rounded corners. This setting
+        #   # fixes those artifacts.
+        #   #
+        #   # However, instead you may want to set prefer-no-csd and/or
+        #   # geometry-corner-radius. Then, niri will know the corner radius and
+        #   # draw the shadow correctly, without having to draw it behind the
+        #   # window. These will also remove client-side shadows if the window
+        #   # draws any.
+        #   #
+        #   # draw-behind-window = true;
+        #
+        #   # You can change how shadows look. The values below are in logical
+        #   # pixels and match the CSS box-shadow properties.
+        #
+        #   # Softness controls the shadow blur radius.
+        #   softness = 30;
+        #
+        #   # Spread expands the shadow.
+        #   spread = 5;
+        #
+        #   # Offset moves the shadow relative to the window.
+        #   offset._props = {
+        #     x = 0;
+        #     y = 5;
+        #   };
+        #
+        #   # You can also change the shadow color and opacity.
+        #   color = "#0007";
+        # };
 
         # Struts shrink the area occupied by windows, similarly to layer-shell
         # panels.
@@ -339,12 +339,12 @@
         # always be visible.
         # Top and bottom struts will simply add outer gaps in addition to the
         # area occupied by layer-shell panels and regular gaps.
-        struts = {
-          # left = 64;
-          # right = 64;
-          # top = 64;
-          # bottom = 64;
-        };
+        # struts = {
+        #   # left = 64;
+        #   # right = 64;
+        #   # top = 64;
+        #   # bottom = 64;
+        # };
       };
 
       # Add lines like this to spawn processes at startup.
@@ -358,10 +358,8 @@
       # To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
       # spawn-sh-at-startup = "qs -c ~/source/qs/MyAwesomeShell";
 
-      hotkey-overlay = {
-        # Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
-        # skip-at-startup = { };
-      };
+      # Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
+      # hotkey-overlay.skip-at-startup = { };
 
       # Uncomment this line to ask the clients to omit their client-side
       # decorations if possible.
