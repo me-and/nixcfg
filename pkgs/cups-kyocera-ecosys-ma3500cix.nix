@@ -12,6 +12,8 @@ stdenvNoCC.mkDerivation {
   };
   dontUnpack = true;
 
+  preferLocalBuild = true;
+
   installPhase = ''
     runHook preInstall
     install -Dm444 "$src" "$out"/share/cups/model/Kyocera/Kyocera_ECOSYS_MA3500cix.ppd

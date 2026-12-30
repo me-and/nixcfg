@@ -19,6 +19,7 @@ stdenvNoCC.mkDerivation {
     makeBinaryWrapper
   ];
   preferLocalBuild = true;
+  allowSubstitutes = false;
   installPhase =
     let
       # Don't specify a taskwarrior package: if the user is calling this they
