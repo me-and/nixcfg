@@ -67,6 +67,9 @@
   # Make sure `apropos` and similar work.
   documentation.man.cache.enable = true;
 
+  # If I'm using sddm, I want numlock.
+  services.displayManager.sddm.autoNumlock = true;
+
   # Make sure all the systemd units for time wrangling that I care about get
   # included.
   systemd.additionalUpstreamSystemUnits = [

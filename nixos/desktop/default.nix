@@ -6,11 +6,7 @@
   ];
 
   services.displayManager = {
-    sddm = {
-      enable = true;
-      autoNumlock = true;
-    };
-
+    sddm.enable = true;
     defaultSession = "plasma";
   };
 
