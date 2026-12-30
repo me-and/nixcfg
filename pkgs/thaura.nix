@@ -7,7 +7,7 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "thaura";
-  version = "1.1.29";
+  version = "1.1.37";
 
   src =
     {
@@ -15,11 +15,11 @@ appimageTools.wrapType2 (finalAttrs: {
       # against the hashes at https://thaura.ai/download
       x86_64-linux = fetchurl {
         url = "https://thaura.ai/downloads/Thaura-${finalAttrs.version}-x86_64.AppImage";
-        sha512 = "c0d184b9cf6de3617d56b28720bec9201b665dd8ccd50516f405e79fc1b7df61adaae88d5cb821923cecba567fda00fc06e2704b6d0c421172f6c8afa03fcdfd";
+        sha512 = "7a28d5a7c16e0ae8f164f8768ae353b9486d26d4c25f726880d66d402ef4316a884b367b1260d2072dd6f8571250da0aa4c452551d815101c867791b4f6ff644";
       };
       aarch64-linux = fetchurl {
         url = "https://thaura.ai/downloads/Thaura-${finalAttrs.version}-arm64.AppImage";
-        sha512 = "ffc69868e19614456de6d9084a2591c2b8e8c9cfc3c3435150de87260287e2fbeed23561b2866fd50d8de525d2a9f9a065feccb61f1c6752d4c57f1c340197f1";
+        sha512 = "19218f84b219cdf679d3e1d2c815fbc828c737fa6957715fed0efcdd68194e8631c669a32a0afbd99d662ec5b4a860e4217270aa362cdc637999be5cb51c89e6";
       };
     }
     .${stdenv.hostPlatform.system};
