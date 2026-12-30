@@ -25,8 +25,8 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/mapper/vgmiki-root";
-    fsType = "ext4";
+    device = "/dev/disk/by-uuid/25530b02-e40a-4e0a-8915-7cea19d42e96";
+    fsType = "btrfs";
   };
 
   fileSystems."/boot" = {
@@ -41,6 +41,9 @@
   swapDevices = [
     { device = "/dev/mapper/vgmiki-swap"; }
   ];
+
+  boot.initrd.luks.devices.cryptroot.device =
+    "/dev/disk/by-uuid/91c89e97-be36-46dd-98ea-60a62bda6622";
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
