@@ -40,7 +40,10 @@ stdenvNoCC.mkDerivation {
       substituteInPlace $out/libexec/taskloop \
           --replace-fail \
               '@@PATH@@' \
-              ${lib.escapeShellArg taskloopPath}
+              ${lib.escapeShellArg taskloopPath} \
+          --replace-fail \
+              ./score.jq \
+              "$out/lib/score.jq"
 
       cp tmux-taskloop $out/bin
       substituteInPlace $out/bin/tmux-taskloop \
@@ -57,7 +60,7 @@ stdenvNoCC.mkDerivation {
               '@@MKTEMP@@' \
               '${coreutils}/bin/mktemp'
 
-      cp *.conf $out/lib
+      cp *.conf score.jq $out/lib
       substituteInPlace $out/lib/tmux-taskloop.conf \
           --replace-fail /usr/bin/bash ${bashInteractive}/bin/bash \
           --replace-fail \
