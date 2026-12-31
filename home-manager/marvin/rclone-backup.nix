@@ -10,7 +10,6 @@
 let
   cfg = config.services.rcloneBackups;
   rclone = lib.getExe cfg.rclonePackage;
-  flock = lib.getExe' pkgs.util-linux "flock";
   systemctl = config.systemd.user.systemctlPath;
 in
 {
@@ -129,12 +128,7 @@ in
                     buildFlockedExecCmd =
                       cmd: extraRcloneArgs: paths:
                       lib.concatStringsSep " " (
-                        [
-                          flock
-                          "--no-fork"
-                          "%t/rclonemisc"
-                        ]
-                        ++ (map mylib.escapeSystemdExecArg (buildRcloneCmd cmd extraRcloneArgs paths))
+                        (map mylib.escapeSystemdExecArg (buildRcloneCmd cmd extraRcloneArgs paths))
                       );
                   in
                   lib.mapAttrs (n: v: lib.recursiveUpdate v config.extraServiceConfig) {
@@ -161,6 +155,7 @@ in
                         "SIGINT"
                         "SIGPIPE"
                       ];
+                      Service.Slice = "background-rclone-sync.slice";
                       Unit.StartLimitIntervalSec = "1w";
                       Unit.StartLimitBurst = 3;
                     };
@@ -188,6 +183,7 @@ in
                         "SIGINT"
                         "SIGPIPE"
                       ];
+                      Service.Slice = "background-rclone-rsync.slice";
                       Unit.StartLimitIntervalSec = "1w";
                       Unit.StartLimitBurst = 3;
                     };
@@ -227,6 +223,7 @@ in
                         "SIGINT"
                         "SIGPIPE"
                       ];
+                      Service.Slice = "background-rclone-bisync.slice";
                       Unit.StartLimitIntervalSec = "1w";
                       Unit.StartLimitBurst = 3;
                     };
@@ -252,6 +249,7 @@ in
                         "SIGINT"
                         "SIGPIPE"
                       ];
+                      Service.Slice = "background-rclone-check.slice";
                       Unit.StartLimitIntervalSec = "1w";
                       Unit.StartLimitBurst = 3;
                     };
@@ -379,8 +377,30 @@ in
     ];
   };
 
-  config.systemd.user = {
-    timers = mylib.unionOfDisjointAttrsList (map (f: f.timerUnits) cfg.folders);
-    services = mylib.unionOfDisjointAttrsList (map (f: f.serviceUnits) cfg.folders);
-  };
+  config.systemd.user =
+    let
+      serviceUnits = mylib.unionOfDisjointAttrsList (map (f: f.serviceUnits) cfg.folders);
+
+      generatedSlices = builtins.attrValues (
+        builtins.mapAttrs (n: v: v.Service.Slice or null) serviceUnits
+      );
+      generatedSliceUnits = builtins.listToAttrs (
+        map (slice: {
+          name = lib.removeSuffix ".slice" slice;
+          value = {
+            Unit.StopWhenUnneeded = true;
+          };
+        }) generatedSlices
+      );
+    in
+    {
+      timers = mylib.unionOfDisjointAttrsList (map (f: f.timerUnits) cfg.folders);
+      services = serviceUnits;
+
+      slices = {
+        # Each service is in a different subslice, so one unit is required to allow a subslice and one to allow a service within that subslice.
+        background-rclone.Slice.ConcurrencySoftMax = 2;
+      }
+      // generatedSliceUnits;
+    };
 }
