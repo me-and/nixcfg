@@ -9,7 +9,6 @@
     personalCfg.homeModules.discord
     personalCfg.homeModules.fonts
     personalCfg.homeModules.niri
-    personalCfg.homeModules.plasma
   ];
 
   home.stateVersion = "25.11";

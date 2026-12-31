@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   nixos-hardware,
   personalCfg,
@@ -9,7 +10,6 @@
     nixos-hardware.nixosModules.framework-12-13th-gen-intel
     personalCfg.nixosModules.nix-builder
     personalCfg.nixosModules.niri
-    personalCfg.nixosModules.plasma
     personalCfg.nixosModules.postfix-mythic
     personalCfg.nixosModules.printing
   ];
@@ -41,9 +41,12 @@
 
   programs.mosh.enable = true;
 
-  services.displayManager = {
-    sddm.enable = true;
-    defaultSession = "plasma";
+  services.greetd = {
+    enable = true;
+    settings.default_session = {
+      command = lib.getExe' config.programs.niri.package "niri-session";
+      user = config.users.me;
+    };
   };
 
   services.iio-niri.enable = config.programs.niri.enable;
