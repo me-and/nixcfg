@@ -3,6 +3,8 @@
   # TODO Add config for this?
   programs.niri.enable = true;
 
+  programs.dconf.enable = true;
+
   environment.systemPackages = with pkgs; [
     # TODO Consider whether I'd prefer some other terminal.
     # TODO Check if there's a module for setting this up, either in NixOS or
@@ -33,6 +35,8 @@
     # TODO Check if there's a module for setting this up, either in NixOS or
     # Home Manager.
     swayidle
+
+    wl-clipboard
   ];
 
   security.pam.services.swaylock = { };

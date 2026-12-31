@@ -7,9 +7,10 @@
 {
   imports = [
     nixos-hardware.nixosModules.framework-16-7040-amd
-    personalCfg.nixosModules.desktop
     personalCfg.nixosModules.winapps
     personalCfg.nixosModules.nix-builder
+    personalCfg.nixosModules.niri
+    personalCfg.nixosModules.plasma
     personalCfg.nixosModules.postfix-mythic
     personalCfg.nixosModules.printing
   ];
@@ -40,6 +41,11 @@
   services.colord.enable = true;
 
   programs.mosh.enable = true;
+
+  services.displayManager = {
+    sddm.enable = true;
+    defaultSession = "plasma";
+  };
 
   system.stateVersion = "25.11";
 
