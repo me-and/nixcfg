@@ -9,6 +9,55 @@ declare -ir EX_SOFTWARE=70
 
 declare -r system=x86_64-linux
 
+usage () {
+	cat <<'EOF'
+nix-update-packages - update packages in my Nix configurations
+
+Synopsis:
+    nix-update-packages [-h] [--debug] [--push] [--pr] [--use-local]
+        [(-p <package>)... | (-P <package>)...]
+
+Description:
+    Run from a Git working tree to attempt to update all the Nix packages it
+    contains.
+
+    Caution: this is symbiosisware[0].  If you're not me, I have no idea how
+    well, if at all, this will work for you!
+
+    [0]: https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/symbiosisware/
+
+Options:
+    -h, --help
+        Print this help text.
+
+    --debug
+        Keep temporary files around for post-run inspection.
+
+    --push
+        Push update branches to the remote named "origin".
+
+    --pr
+        Create pull requests for any updates.  Probably wants `--push` as well;
+        behaviour without that option is untested.
+
+    --use-local
+        By default, nix-update-packages will create a temporary Git worktree
+        for making updates, to avoid making changes to the currently checked
+        out repository.  This option will instead have it use the local
+        directory, which may or may not be left in a different state to how it
+        started.
+
+    -p <package>
+        Only update the given package.  Specify multiple times to specify
+        multiple packages.
+
+    -P <package>
+        Update all packages except the one given.  Specify multiple times to
+        exclude multiple packages.  Cannot be used at the same time as any `-p`
+        options.
+EOF
+}
+
 push=
 create_prs=
 use_local=
@@ -17,6 +66,10 @@ package_list=()
 package_list_mode=
 while (( $# > 0 )); do
 	case "$1" in
+	--help|-h)
+		usage
+		exit 0
+		;;
 	--debug)
 		debug=YesPlease
 		shift
@@ -58,23 +111,34 @@ while (( $# > 0 )); do
 		;;
 	*)
 		printf 'unexpected argument: %q\n' "$1" >&2
+		printf 'run with `--help` to see allowed arguments\n' >&2
 		exit "$EX_USAGE"
 		;;
 	esac
 done
 
+cleanup_commands=()
+cleanup () {
+	local c
+	for c in "${cleanup_commands[@]}"; do
+		eval "$c"
+	done
+}
+trap cleanup EXIT
+
 updateable_packages_f="$(mktemp --tmpdir "nix-update-packages.$$.XXXXX")"
 if [[ "$debug" ]]; then
 	echo "will not delete package list file $updateable_packages_f" >&2
 else
-	trap 'rm -f "$updateable_packages_f"' EXIT
+	cleanup_commands+=('rm -- "$updateable_packages_f"')
 fi
 
 if [[ -z "$use_local" ]]; then
-	start_dir="$PWD"
 	workdir="$(mktemp --directory --tmpdir "nix-update-packages.$$.XXXXX")"
 	git worktree add --detach "$workdir"
-	trap 'cd -- "$start_dir" && git worktree remove --force "$workdir"' EXIT
+	# shellcheck disable=SC2034 # Used in runtime-eval'd string below
+	start_dir="$PWD"
+	cleanup_commands+=('git -C "$start_dir" worktree remove --force "$workdir"')
 	cd -- "$workdir"
 fi
 
