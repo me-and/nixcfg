@@ -75,8 +75,7 @@ jobs:
 
       - name: Get Nixpkgs before any updates
         run: |
-          url="$(nix flake metadata --json | jq --raw-output '.locks.nodes.nixpkgs.locked.url')"
-          nix flake prefetch --out-link before "$url"
+          nix flake prefetch --inputs-from . --out-link before nixpkgs
 
       - name: Update flake inputs
         id: update
@@ -94,8 +93,7 @@ jobs:
       - name: Get Nixpkgs after any updates
         if: steps.update.outputs.changed == 'true'
         run: |
-          url="$(nix flake metadata --json | jq --raw-output '.locks.nodes.nixpkgs.locked.url')"
-          nix flake prefetch --out-link after "$url"
+          nix flake prefetch --inputs-from . --out-link after nixpkgs
 
       - name: Push branch
         if: steps.update.outputs.changed == 'true' && github.ref == 'refs/heads/main'
