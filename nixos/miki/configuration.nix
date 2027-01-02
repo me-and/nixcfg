@@ -39,6 +39,11 @@
   services.hardware.bolt.enable = true;
   services.colord.enable = true;
 
+  security.tpm2 = {
+    enable = true;
+    pkcs11.enable = true;
+  };
+
   programs.mosh.enable = true;
 
   services.greetd = {
