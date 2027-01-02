@@ -43,6 +43,7 @@
     enable = true;
     pkcs11.enable = true;
   };
+  programs.yubikey-manager.enable = true;
 
   programs.mosh.enable = true;
 
