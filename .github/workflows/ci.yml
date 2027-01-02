@@ -129,15 +129,13 @@ jobs:
         env:
           DEPLOY_TARGET: ${{ matrix.deploy_target }}
         run: |
-          system="$(nix eval --raw --impure --expr builtins.currentSystem)"
-
           extra_args=()
           if [[ "$DEPLOY_TARGET" ]]; then
               extra_args+=(--copy-to "$DEPLOY_TARGET")
           fi
 
           nix run --inputs-from . nixpkgs#nix-fast-build -- \
-              --flake .#checksForGitHub."$system" \
+              --flake .#checksForGitHub."$HOSTTYPE"-linux \
               --skip-cached \
               --eval-max-memory-size $((8*1024)) \
               --eval-workers 1 \
