@@ -65,9 +65,11 @@ jobs:
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        runner:
-          - ubuntu-latest
-          - ubuntu-24.04-arm
+        include:
+          - runner: ubuntu-latest
+            deploy_target: ${{ vars.NIX_DEPLOY_TARGET_X86_64 }}
+          - runner: ubuntu-24.04-arm
+            deploy_target: ${{ vars.NIX_DEPLOY_TARGET_AARCH64 }}
 
     steps:
       - name: Recover runner disk space
@@ -125,7 +127,7 @@ jobs:
 
       - name: Run checks
         env:
-          DEPLOY_TARGET: ${{ vars.NIX_DEPLOY_TARGET }}
+          DEPLOY_TARGET: ${{ matrix.deploy_target }}
         run: |
           system="$(nix eval --raw --impure --expr builtins.currentSystem)"
 
