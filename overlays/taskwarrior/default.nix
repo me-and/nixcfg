@@ -59,13 +59,6 @@ in
       # (but not the parent recurrence template).
       ./permit-undue-recurring-tasks-tw3.diff
     ];
-
-    # https://github.com/NixOS/nixpkgs/pull/608888
-    postPatch =
-      if prevAttrs ? postPatch then
-        final.lib.warn "possibly unnecessary postPatch overlay on taskwarrior3" prevAttrs.postPatch
-      else
-        ''rm "$cargoDepsCopy"/source-registry-0/cxxbridge-cmd-*/Cargo.lock'';
   });
 
   taskwarrior2 = wrap final.taskwarrior2-unwrapped;
